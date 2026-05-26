@@ -1,0 +1,56 @@
+{
+  "name": "@pametan/open-banking-mock",
+  "version": "0.1.0",
+  "description": "A local, dependency-free mock of Plaid's account-information (AIS) API: link tokens, accounts, balances, auth, identity, transactions, institutions and a basic income endpoint. Seedable data + error scenarios. Not affiliated with Plaid.",
+  "keywords": [
+    "plaid",
+    "open-banking",
+    "mock",
+    "mock-server",
+    "ais",
+    "fintech",
+    "testing",
+    "sandbox",
+    "transactions"
+  ],
+  "homepage": "https://github.com/pametan/open-banking-mock#readme",
+  "bugs": {
+    "url": "https://github.com/pametan/open-banking-mock/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pametan/open-banking-mock.git"
+  },
+  "license": "MIT",
+  "author": "Pametan",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "open-banking-mock": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/cli.js",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.41",
+    "tsx": "^4.22.3",
+    "typescript": "^5.9.3"
+  }
+}
